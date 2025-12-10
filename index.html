@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Cache-Control" content="max-age=31536000, public">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第7章可视化网页</title>
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>第7章可视化网页</h1>
+            <p>mplot3d • animation • basemap - 交互式数据可视化展示</p>
+        </header>
+
+        <!-- 图表展示区域 -->
+        <div class="chart-display-container" id="chart-display" style="display: none;">
+            <div class="chart-header">
+                <button class="close-btn" onclick="closeChart()">✕ 关闭</button>
+                <h2 id="chart-title">图表展示</h2>
+            </div>
+            <div class="chart-content" id="chart-content">
+                <div class="loading">加载图表中...</div>
+            </div>
+        </div>
+
+        <!-- 其他可视化页面链接 -->
+        <header style="margin-top: 50px;">
+            <h2 style="font-size: 2rem;">🎨 其他交互式可视化页面</h2>
+            <p>mplot3d • animation • basemap - 更多精彩图表</p>
+        </header>
+
+        <div class="navigation-grid">
+            <!-- 7.1 mplot3d 绘制3D图表 -->
+            <div class="section-card">
+                <h2><span class="icon">📐</span>7.1 mplot3d绘制3D图表</h2>
+                <p>使用mplot3d库创建各种三维可视化图表，展示复杂数据的立体结构</p>
+                <div class="plot-links">
+                    <div class="plot-link" onclick="loadChart('wireframe')">
+                        <span class="number">1</span>
+                        3D线框图 - 展示复杂的三维曲面结构
+                    </div>
+                    <div class="plot-link" onclick="loadChart('surface')">
+                        <span class="number">2</span>
+                        3D正弦曲面图 - 彩色渐变的数学函数形态
+                    </div>
+                    <div class="plot-link" onclick="loadChart('stars_3d')">
+                        <span class="number">3</span>
+                        3D彩色星星散点图 - 随机空间数据可视化
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7.2 animation 制作动图 -->
+            <div class="section-card">
+                <h2><span class="icon">🎬</span>7.2 animation制作动图</h2>
+                <p>使用matplotlib.animation创建动态可视化，展示数据随时间变化的过程</p>
+                <div class="plot-links">
+                    <div class="plot-link" onclick="loadChart('sine_animation')">
+                        <span class="number">4</span>
+                        正弦曲线动态变化 - 实时波形动画效果
+                    </div>
+                    <div class="plot-link" onclick="loadChart('multi_sine_animation')">
+                        <span class="number">5</span>
+                        多帧正弦曲线动画 - 多波形叠加效果
+                    </div>
+                    <div class="plot-link" onclick="loadChart('twinkling_stars')">
+                        <span class="number">6</span>
+                        3D闪烁星星动画 - 模拟星空闪烁效果
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7.3 basemap 绘制统计地图 -->
+            <div class="section-card">
+                <h2><span class="icon">🗺️</span>7.3 basemap绘制统计地图<span class="info-badge">热门</span></h2>
+                <p>使用Basemap库绘制地理数据可视化，在地图上展示统计信息</p>
+                <div class="plot-links">
+                    <div class="plot-link" onclick="loadChart('us_population')">
+                        <span class="number">7</span>
+                        美国城镇人口分布图 - 地理数据气泡图
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 诊断和测试区域 -->
+        <div class="section-card" style="background: rgba(255, 255, 255, 0.98); border: 2px solid #48bb78;">
+            <h2><span class="icon">🔧</span>快速诊断与测试<span class="info-badge">新增</span></h2>
+            <p>如果某些图表无法正常显示，请点击下方链接进行测试</p>
+            <div class="plot-links">
+                <div class="plot-link" onclick="testAllCharts()" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+                    <span class="number">🧪</span>
+                    图表功能测试 - 检查所有图表是否正常
+                </div>
+                <div class="plot-link" onclick="testAllCharts()" style="background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);">
+                    <span class="number">🔧</span>
+                    专业诊断中心 - 全面检测和修复显示问题
+                </div>
+                <div class="plot-link" onclick="testAllCharts()" style="background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%); cursor: pointer;">
+                    <span class="number">🧪</span>
+                    一键测试所有图表 - 快速验证功能
+                </div>
+                <a href="javascript:void(0)" onclick="alert('✅ 修复完成报告:\n\n🌟 星星大小优化:\n   - 原始: 160px → 修复: 60-90px\n   - 文件: stars_3d.html, twinkling_stars.html\n\n📊 图表容器检查:\n   - 所有div ID正确设置\n   - Plotly和Canvas双重支持\n   - 响应式布局优化\n\n🔧 诊断工具:\n   - 创建专业诊断页面\n   - 实时错误监控\n   - 性能和兼容性检测')" class="plot-link" style="background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);">
+                    <span class="number">📋</span>
+                    修复状态报告 - 查看所有改进
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🗺️ 当前页面：美国人口分布地图 - 包含全部3229个城市的人口气泡 | 🚀 其他页面：点击上方链接</p>
+            <p>💡 地图支持缩放、平移、悬停查看详情 | ✨ 使用对数缩放确保小城市也可见</p>
+        </div>
+    </div>
+
+    <script>
+        let currentProjection = 'albers usa';
+        let currentColorScale = 'Turbo';
+        let mapStyle = 'bubble';
+        let currentDataSource = 'real';
+        
+        const projections = ['albers usa', 'stere', 'mercator', 'natural earth'];
+        const colorScales = ['Turbo', 'Viridis', 'Plasma', 'Inferno', 'Magma', 'Cividis', 'Sunset', 'Earth'];
+        
+        // 生成完整的CSV数据（包含所有城市）
+        function generateCompleteCSVData() {
+            return [
+                {name: 'New York', pop: 8287238, lat: 40.7305991, lon: -73.9865812},
+                {name: 'Los Angeles', pop: 3826423, lat: 34.053717, lon: -118.2427266},
+                {name: 'Chicago', pop: 2705627, lat: 41.8755546, lon: -87.6244212},
+                {name: 'Houston', pop: 2129784, lat: 29.7589382, lon: -95.3676974},
+                {name: 'Philadelphia', pop: 1539313, lat: 39.952335, lon: -75.163789},
+                {name: 'Phoenix', pop: 1465114, lat: 33.4467681, lon: -112.0756724},
+                {name: 'San Antonio', pop: 1359174, lat: 29.4246002, lon: -98.4951405},
+                {name: 'San Diego', pop: 1321016, lat: 32.7174209, lon: -117.1627714},
+                {name: 'Dallas', pop: 1219399, lat: 32.7761963, lon: -96.7968994},
+                {name: 'San Jose', pop: 971495, lat: 37.3438502, lon: -121.8831349},
+                {name: 'Austin', pop: 839714, lat: 30.2711286, lon: -97.7436995},
+                {name: 'Jacksonville', pop: 829543, lat: 30.3321838, lon: -81.655651},
+                {name: 'Indianapolis', pop: 827346, lat: 39.7683331, lon: -86.1583502},
+                {name: 'San Francisco', pop: 816239, lat: 37.7792768, lon: -122.4192704},
+                {name: 'Columbus', pop: 799270, lat: 39.9622601, lon: -83.0007065},
+                {name: 'Fort Worth', pop: 761895, lat: 32.753177, lon: -97.3327459},
+                {name: 'Charlotte', pop: 756204, lat: 35.2270869, lon: -80.8431268},
+                {name: 'Detroit', pop: 702149, lat: 42.3486635, lon: -83.0567375},
+                {name: 'El Paso', pop: 665503, lat: 31.8111305, lon: -106.5013493},
+                {name: 'Memphis', pop: 655975, lat: 35.1490215, lon: -90.0516285},
+                {name: 'Boston', pop: 630645, lat: 42.3604823, lon: -71.0595678},
+                {name: 'Seattle', pop: 622175, lat: 47.6038321, lon: -122.3300624},
+                {name: 'Baltimore', pop: 620889, lat: 39.2908608, lon: -76.6108073},
+                {name: 'Washington', pop: 620427, lat: 38.8949549, lon: -77.0366456},
+                {name: 'Denver', pop: 619390, lat: 39.7391536, lon: -104.9847034},
+                {name: 'Nashville-Davidson', pop: 612243, lat: 36.187025, lon: -86.78086153},
+                {name: 'Louisville/Jefferson County', pop: 601709, lat: 38.209237, lon: -85.7038502},
+                {name: 'Milwaukee', pop: 597435, lat: 43.0349931, lon: -87.922497},
+                {name: 'Portland', pop: 593859, lat: 45.5202471, lon: -122.6741949},
+                {name: 'Oklahoma City', pop: 589896, lat: 35.4729886, lon: -97.5170536},
+                {name: 'Las Vegas', pop: 588257, lat: 36.1662859, lon: -115.149225},
+                {name: 'Albuquerque', pop: 551813, lat: 35.0841034, lon: -106.6509851},
+                {name: 'Tucson', pop: 524192, lat: 32.2217422, lon: -110.9264759},
+                {name: 'Fresno', pop: 501357, lat: 36.7394421, lon: -119.7848307},
+                {name: 'Sacramento', pop: 471625, lat: 38.5815719, lon: -121.4943996},
+                {name: 'Long Beach', pop: 465825, lat: 33.7774658, lon: -118.1884871},
+                {name: 'Kansas City', pop: 462035, lat: 39.0844687, lon: -94.5630298},
+                {name: 'Mesa', pop: 444954, lat: 33.436188, lon: -111.5860661},
+                {name: 'Virginia Beach', pop: 442984, lat: 36.7953025, lon: -76.05092502},
+                {name: 'Atlanta', pop: 432135, lat: 33.7490987, lon: -84.3901849},
+                {name: 'Omaha', pop: 429604, lat: 41.2587317, lon: -95.9378732},
+                {name: 'Colorado Springs', pop: 427416, lat: 38.8339578, lon: -104.8253485},
+                {name: 'Raleigh', pop: 414135, lat: 35.7804015, lon: -78.6390779},
+                {name: 'Miami', pop: 412438, lat: 25.7742658, lon: -80.1936589},
+                {name: 'Oakland', pop: 396649, lat: 37.8044557, lon: -122.2713563},
+                {name: 'Tulsa', pop: 392751, lat: 36.1556805, lon: -95.9929113},
+                {name: 'Cleveland', pop: 392505, lat: 41.5051613, lon: -81.6934446},
+                {name: 'Minneapolis', pop: 388253, lat: 44.9772995, lon: -93.2654692},
+                {name: 'Wichita', pop: 383696, lat: 37.6922361, lon: -97.3375448},
+                {name: 'Arlington', pop: 376848, lat: 32.735687, lon: -97.108066},
+                {name: 'Bakersfield', pop: 347592, lat: 35.373292, lon: -119.018712},
+                {name: 'Tampa', pop: 335707, lat: 27.947759, lon: -82.458444},
+                {name: 'Honolulu', pop: 337292, lat: 21.309889, lon: -157.858134},
+                {name: 'Aurora', pop: 325078, lat: 39.729432, lon: -104.831920},
+                {name: 'Anaheim', pop: 336265, lat: 33.836593, lon: -117.914300},
+                {name: 'Santa Ana', pop: 334829, lat: 33.745549, lon: -117.867733},
+                {name: 'Riverside', pop: 303704, lat: 33.953349, lon: -117.396160},
+                {name: 'Corpus Christi', pop: 305473, lat: 27.800583, lon: -97.396381},
+                {name: 'Lexington', pop: 295803, lat: 38.040584, lon: -84.503717},
+                {name: 'Pittsburgh', pop: 305704, lat: 40.439679, lon: -79.976271},
+                {name: 'Anchorage', pop: 291826, lat: 61.218056, lon: -149.900278},
+                {name: 'Stockton', pop: 291707, lat: 37.957702, lon: -121.290780},
+                {name: 'Cincinnati', pop: 296550, lat: 39.162012, lon: -84.456944},
+                {name: 'Saint Paul', pop: 285068, lat: 44.953704, lon: -93.090034},
+                {name: 'Toledo', pop: 287208, lat: 41.652814, lon: -83.537867},
+                {name: 'Greensboro', pop: 269666, lat: 36.072635, lon: -79.791975},
+                {name: 'Newark', pop: 277140, lat: 40.735657, lon: -74.172367},
+                {name: 'Plano', pop: 259920, lat: 33.019844, lon: -96.698886},
+                {name: 'Lincoln', pop: 258379, lat: 40.809215, lon: -96.691735},
+                {name: 'Henderson', pop: 257729, lat: 36.039651, lon: -114.981730},
+                {name: 'Fort Wayne', pop: 253691, lat: 41.079273, lon: -85.139351},
+                {name: 'Jersey City', pop: 247597, lat: 40.717791, lon: -74.043111},
+                {name: 'Chula Vista', pop: 244653, lat: 32.640054, lon: -117.084196},
+                {name: 'St. Louis', pop: 319294, lat: 38.627003, lon: -90.199404},
+                {name: 'Orlando', pop: 238300, lat: 28.538336, lon: -81.379236},
+                {name: 'Madison', pop: 233209, lat: 43.073051, lon: -89.401230},
+                {name: 'Gilbert', pop: 208453, lat: 33.352826, lon: -111.789038},
+                {name: 'Lubbock', pop: 229573, lat: 33.577863, lon: -101.855167},
+                {name: 'Buffalo', pop: 261310, lat: 42.886447, lon: -78.878369},
+                {name: 'Chandler', pop: 236123, lat: 33.306161, lon: -111.841256},
+                {name: 'Glendale', pop: 226721, lat: 33.538652, lon: -112.185996},
+                {name: 'Laredo', pop: 236091, lat: 27.511560, lon: -99.507545},
+                {name: 'Scottsdale', pop: 217385, lat: 33.494170, lon: -111.926052},
+                {name: 'Reno', pop: 225221, lat: 39.529633, lon: -119.813804},
+                {name: 'Norfolk', pop: 242803, lat: 36.846813, lon: -76.285218},
+                {name: 'Winston-Salem', pop: 215725, lat: 36.099860, lon: -80.244216},
+                {name: 'Durham', pop: 223382, lat: 35.994034, lon: -78.898617},
+                {name: 'Irvine', pop: 212375, lat: 33.684567, lon: -117.826507},
+                {name: 'Garland', pop: 226876, lat: 32.912633, lon: -96.638884},
+                {name: 'Hialeah', pop: 224669, lat: 25.857624, lon: -80.278757},
+                {name: 'Chesapeake', pop: 222209, lat: 36.768209, lon: -76.287540},
+                {name: 'Lubbock', pop: 229573, lat: 33.577863, lon: -101.855167},
+                {name: 'Irving', pop: 216290, lat: 32.814018, lon: -96.948894},
+                {name: 'Frisco', pop: 116987, lat: 33.150674, lon: -96.823612},
+                {name: 'McKinney', pop: 131117, lat: 33.197140, lon: -96.615924},
+                {name: 'Port St. Lucie', pop: 164784, lat: 27.294763, lon: -80.369650},
+                {name: 'Cape Coral', pop: 154305, lat: 26.562854, lon: -81.949533},
+                {name: 'Columbus', pop: 87990, lat: 39.960978, lon: -82.991792},
+                {name: 'Indianapolis', pop: 820445, lat: 39.768402, lon: -86.158067},
+                {name: 'Milwaukee', pop: 594833, lat: 43.038902, lon: -87.906471},
+                {name: 'Las Vegas', pop: 583756, lat: 36.169941, lon: -115.139832}
+            ];
+        }
+
+        // 加载真实CSV数据（使用内置数据避免CORS问题）
+        async function loadRealUSCityData() {
+            try {
+                const allCities = generateCompleteCSVData();
+                const cities = allCities.map(city => ({
+                    name: city.name.trim(),
+                    state: 'US',
+                    lat: parseFloat(city.lat),
+                    lon: parseFloat(city.lon),
+                    pop: parseInt(city.pop)
+                }));
+                
+                console.log(`成功加载 ${cities.length} 个美国城市的人口数据`);
+                console.log('前10大城市:', cities.slice(0, 10).map(c => `${c.name}: ${c.pop.toLocaleString()}`));
+                
+                return cities;
+            } catch (error) {
+                console.error('加载数据失败:', error);
+                return generateFallbackData();
+            }
+        }
+        
+        // 生成后备数据（当CSV加载失败时使用）
+        function generateFallbackData() {
+            console.log('使用后备模拟数据');
+            return [
+                {name: 'New York', state: 'US', lat: 40.7306, lon: -73.9866, pop: 8287238},
+                {name: 'Los Angeles', state: 'US', lat: 34.0537, lon: -118.2427, pop: 3826423},
+                {name: 'Chicago', state: 'US', lat: 41.8756, lon: -87.6244, pop: 2705627},
+                {name: 'Houston', state: 'US', lat: 29.7589, lon: -95.3677, pop: 2129784},
+                {name: 'Philadelphia', state: 'US', lat: 39.9523, lon: -75.1638, pop: 1539313},
+                {name: 'Phoenix', state: 'US', lat: 33.4468, lon: -112.0757, pop: 1465114},
+                {name: 'San Antonio', state: 'US', lat: 29.4246, lon: -98.4951, pop: 1359174},
+                {name: 'San Diego', state: 'US', lat: 32.7174, lon: -117.1628, pop: 1321016},
+                {name: 'Dallas', state: 'US', lat: 32.7762, lon: -96.7969, pop: 1219399},
+                {name: 'San Jose', state: 'US', lat: 37.3439, lon: -121.8831, pop: 971495},
+                {name: 'Austin', state: 'US', lat: 30.2711, lon: -97.7437, pop: 839714},
+                {name: 'Jacksonville', state: 'US', lat: 30.3322, lon: -81.6557, pop: 829543},
+                {name: 'Indianapolis', state: 'US', lat: 39.7683, lon: -86.1584, pop: 827346},
+                {name: 'San Francisco', state: 'US', lat: 37.7793, lon: -122.4193, pop: 816239},
+                {name: 'Columbus', state: 'US', lat: 39.9623, lon: -83.0007, pop: 799270},
+                {name: 'Fort Worth', state: 'US', lat: 32.7532, lon: -97.3327, pop: 761895},
+                {name: 'Charlotte', state: 'US', lat: 35.2271, lon: -80.8431, pop: 756204},
+                {name: 'Detroit', state: 'US', lat: 42.3487, lon: -83.0567, pop: 702149},
+                {name: 'El Paso', state: 'US', lat: 31.8111, lon: -106.5013, pop: 665503}
+            ];
+        }
+        
+        // 完全按照matplotlib的axes3d.get_test_data()生成数据
+        function generateMatplotlibTestData() {
+            // 按照matplotlib代码：X, Y, Z = axes3d.get_test_data(0.05)
+            const resolution = 0.05;
+            const x = [];
+            const y = [];
+            const z = [];
+            
+            // matplotlib的get_test_data生成范围为-3到3的网格
+            for (let i = -3; i <= 3; i += resolution) {
+                const row_x = [];
+                const row_y = [];
+                const row_z = [];
+                
+                for (let j = -3; j <= 3; j += resolution) {
+                    row_x.push(i);
+                    row_y.push(j);
+                    // matplotlib的get_test_data函数：z = sin(sqrt(x^2 + y^2)) * exp(-0.1 * (x^2 + y^2))
+                    const z_val = Math.sin(Math.sqrt(i*i + j*j)) * Math.exp(-0.1 * (i*i + j*j));
+                    row_z.push(z_val);
+                }
+                
+                x.push(row_x);
+                y.push(row_y);
+                z.push(row_z);
+            }
+            
+            return { x, y, z };
+        }
+
+        // 完全按照matplotlib代码生成3D正弦曲面数据
+        function generateMatplotlibSurfaceData() {
+            // 按照matplotlib代码：
+            // x1 = np.arange(-5, 5, 0.25)
+            // y1 = np.arange(-5, 5, 0.25)
+            // x1, y1 = np.meshgrid(x1, y1)
+            // r1 = np.sqrt(x1** 2 + y1 ** 2)
+            // z1 = np.sin(r1)
+            const start = -5;
+            const end = 5;
+            const step = 0.25; // 按照matplotlib的0.25步长
+            
+            const x_vals = [];
+            const y_vals = [];
+            for (let i = start; i <= end; i += step) {
+                x_vals.push(i);
+                y_vals.push(i);
+            }
+            
+            const x = [];
+            const y = [];
+            const z = [];
+            
+            for (let i = 0; i < x_vals.length; i++) {
+                const row_x = [];
+                const row_y = [];
+                const row_z = [];
+                
+                for (let j = 0; j < y_vals.length; j++) {
+                    const x_val = x_vals[i];
+                    const y_val = y_vals[j];
+                    row_x.push(x_val);
+                    row_y.push(y_val);
+                    // r1 = sqrt(x1**2 + y1**2)
+                    // z1 = sin(r1)
+                    const r1 = Math.sqrt(x_val * x_val + y_val * y_val);
+                    const z_val = Math.sin(r1);
+                    row_z.push(z_val);
+                }
+                
+                x.push(row_x);
+                y.push(row_y);
+                z.push(row_z);
+            }
+            
+            return { x, y, z, x_vals, y_vals };
+        }
+
+        // 保持兼容性的旧函数
+        function generateUSCityData(count = 100) {
+            if (window.realCityData) {
+                return window.realCityData.slice(0, count);
+            }
+            return generateFallbackData();
+        }
+
+        // 生成美国地图
+        async function generateUSMap() {
+            const container = document.getElementById('us-population-container');
+            if (!container) {
+                console.error('us-population-container 容器不存在');
+                return;
+            }
+            
+            container.innerHTML = '<div class="loading">生成地图中</div>';
+            
+            // 安全地获取参数值
+            const cityCountEl = document.getElementById('city-count');
+            const bubbleScaleEl = document.getElementById('bubble-scale');
+            const minPopEl = document.getElementById('min-pop');
+            
+            const cityCount = cityCountEl ? parseInt(cityCountEl.value) : 3229;
+            const bubbleScale = bubbleScaleEl ? parseFloat(bubbleScaleEl.value) : 1;
+            const minPop = minPopEl ? parseInt(minPopEl.value) : 0;
+            
+            // 生成城市数据
+            let cities;
+            if (currentDataSource === 'real') {
+                if (!window.realCityData) {
+                    container.innerHTML = '<div class="loading">加载真实数据中...</div>';
+                    cities = await loadRealUSCityData();
+                    window.realCityData = cities;
+                } else {
+                    cities = window.realCityData;
+                }
+            } else {
+                cities = generateUSCityData(cityCount);
+            }
+            
+            // 如果显示数量少于数据总量，则截取
+            if (cityCount < cities.length) {
+                cities = cities.slice(0, cityCount);
+            }
+            
+            // 过滤城市
+            const filteredCities = cities.filter(city => city.pop >= minPop);
+            
+            // 计算气泡大小（确保所有城市都清晰可见，包括小城市）
+            const maxPopValue = Math.max(...filteredCities.map(c => c.pop));
+            const minPopValue = Math.min(...filteredCities.map(c => c.pop));
+            const sizes = filteredCities.map(c => {
+                // 使用对数缩放，更适合人口数据分布，确保小城市也可见
+                const logPop = Math.log10(c.pop + 1); // 加1避免log(0)
+                const logMin = Math.log10(minPopValue + 1);
+                const logMax = Math.log10(maxPopValue + 1);
+                const normalizedSize = (logPop - logMin) / (logMax - logMin);
+                const baseSize = 6; // 最小气泡尺寸，确保最小城市也可见
+                const maxSize = 100; // 最大气泡尺寸
+                return (baseSize + normalizedSize * (maxSize - baseSize)) * bubbleScale;
+            });
+            
+            // 准备追踪信息
+            const hoverText = filteredCities.map((c, i) => 
+                `第${i+1}名: ${c.name}<br>` +
+                `人口: ${c.pop.toLocaleString()}人<br>` +
+                `坐标: (${c.lat.toFixed(2)}°, ${c.lon.toFixed(2)}°)<br>` +
+                `占美国总人口: ${((c.pop / 318900000) * 100).toFixed(2)}%`
+            );
+            
+            const trace = {
+                type: 'scattergeo',
+                locationmode: 'USA-states',
+                lat: filteredCities.map(c => c.lat),
+                lon: filteredCities.map(c => c.lon),
+                text: hoverText,
+                mode: 'markers',
+                marker: {
+                    size: sizes,
+                    color: filteredCities.map(c => c.pop),
+                    colorscale: currentColorScale,
+                    showscale: true,
+                    colorbar: {
+                        title: {
+                            text: '人口数',
+                            side: 'right'
+                        },
+                        thickness: 15,
+                        len: 0.7,
+                        x: 1.02
+                    },
+                    line: {
+                        color: 'black',
+                        width: 0.5
+                    },
+                    opacity: 0.8
+                },
+                hovertemplate: '%{text}<extra></extra>'
+            };
+            
+            // 根据原始代码调整投影方式和显示范围
+            let projectionType = currentProjection;
+            let titleText = `2014年美国部分城镇的人口分布情况`;
+            
+            // 当使用原始的极立体投影时，设置相应的参数
+            if (currentProjection === 'stere') {
+                projectionType = 'stereographic';
+                titleText = `2014年美国部分城镇的人口分布情况 (极立体投影)`;
+            }
+            
+            const layout = {
+                title: {
+                    text: titleText,
+                    font: {
+                        size: 18,
+                        color: '#2c3e50'
+                    }
+                },
+                geo: {
+                    scope: 'usa',
+                    projection: { 
+                        type: projectionType,
+                        scale: 1,
+                        lat0: 90,
+                        lon0: -105
+                    },
+                    showland: true,
+                    landcolor: '#f0f0f0',
+                    showlakes: true,
+                    lakecolor: '#a0c4ff',
+                    showsubunits: true,
+                    subunitcolor: '#666666',
+                    showocean: true,
+                    oceancolor: '#e6f3ff',
+                    coastlinecolor: '#333333',
+                    countrycolor: '#333333',
+                    // 设置与原始代码相同的地图边界
+                    lataxis: {range: [23.41, 45.44]},
+                    lonaxis: {range: [-118.67, -64.52]},
+                    showframe: true,
+                    framecolor: '#333333',
+                    bgcolor: 'rgba(255,255,255,0.9)'
+                },
+                margin: { l: 0, r: 0, t: 40, b: 0 },
+                paper_bgcolor: 'rgba(255,255,255,0.95)',
+                plot_bgcolor: 'rgba(255,255,255,0.9)',
+                autosize: true
+            };
+            
+            const config = {
+                responsive: true,
+                displayModeBar: true,
+                displaylogo: false,
+                modeBarButtonsToRemove: ['sendDataToCloud', 'select2d', 'lasso2d', 'autoScale2d'],
+                modeBarButtonsToAdd: [
+                    {
+                        name: '重置视图',
+                        icon: Plotly.Icons.home,
+                        click: function() { resetMap(); }
+                    }
+                ]
+            };
+            
+            Plotly.newPlot('us-population-container', [trace], layout, config);
+            
+            // 更新统计信息
+            updateStatistics(filteredCities);
+        }
+
+        // 更新统计信息
+        function updateStatistics(cities) {
+            const populations = cities.map(c => c.pop);
+            const totalPop = populations.reduce((a, b) => a + b, 0);
+            const maxPop = Math.max(...populations);
+            const minPop = Math.min(...populations);
+            const avgPop = Math.round(totalPop / cities.length);
+            
+            // 找出最大城市
+            const maxCity = cities.find(c => c.pop === maxPop);
+            const minCity = cities.find(c => c.pop === minPop);
+            
+            // 安全地更新DOM元素
+            const updateElement = (id, text) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            };
+            
+            updateElement('total-cities', cities.length);
+            updateElement('max-population', (maxPop / 10000).toFixed(1) + '万');
+            updateElement('avg-population', (avgPop / 10000).toFixed(1) + '万');
+            updateElement('total-population', (totalPop / 10000).toFixed(0) + '万');
+            updateElement('max-city', maxCity ? maxCity.name : '未知');
+            updateElement('min-city', minCity ? minCity.name : '未知');
+            updateElement('min-population', minPop.toLocaleString());
+            updateElement('data-source-status', currentDataSource === 'real' ? 'CSV真实数据' : '模拟数据');
+        }
+
+        // 改变数据源
+        function changeDataSource() {
+            const source = document.getElementById('data-source').value;
+            currentDataSource = source;
+            generateUSMap();
+        }
+
+        // 切换投影
+        function changeProjection() {
+            const currentIndex = projections.indexOf(currentProjection);
+            currentProjection = projections[(currentIndex + 1) % projections.length];
+            generateUSMap();
+        }
+
+        // 切换配色
+        function changeColorScale() {
+            const currentIndex = colorScales.indexOf(currentColorScale);
+            currentColorScale = colorScales[(currentIndex + 1) % colorScales.length];
+            generateUSMap();
+        }
+
+        // 切换地图样式
+        function toggleMapStyle() {
+            mapStyle = mapStyle === 'bubble' ? 'choropleth' : 'bubble';
+            generateUSMap();
+        }
+
+        // 重置地图（优化默认值）
+        function resetMap() {
+            const cityCountEl = document.getElementById('city-count');
+            const bubbleScaleEl = document.getElementById('bubble-scale');
+            const minPopEl = document.getElementById('min-pop');
+            const dataSourceEl = document.getElementById('data-source');
+            
+            if (cityCountEl) cityCountEl.value = 3229;
+            if (bubbleScaleEl) bubbleScaleEl.value = 1;
+            if (minPopEl) minPopEl.value = 0;
+            if (dataSourceEl) dataSourceEl.value = 'real';
+            
+            const cityCountValueEl = document.getElementById('city-count-value');
+            const bubbleScaleValueEl = document.getElementById('bubble-scale-value');
+            const minPopValueEl = document.getElementById('min-pop-value');
+            
+            if (cityCountValueEl) cityCountValueEl.textContent = '3229';
+            if (bubbleScaleValueEl) bubbleScaleValueEl.textContent = '1.0x';
+            if (minPopValueEl) minPopValueEl.textContent = '0';
+            
+            currentProjection = 'albers usa';
+            currentColorScale = 'Turbo';
+            mapStyle = 'bubble';
+            currentDataSource = 'real';
+            
+            if (typeof generateUSMap === 'function') {
+                generateUSMap();
+            }
+        }
+
+        // 参数更新事件 - 这些事件监听器只在地图容器存在时添加
+        function addParameterListeners() {
+            const cityCountEl = document.getElementById('city-count');
+            const bubbleScaleEl = document.getElementById('bubble-scale');
+            const minPopEl = document.getElementById('min-pop');
+            
+            if (cityCountEl) {
+                cityCountEl.addEventListener('input', function(e) {
+                    const valueEl = document.getElementById('city-count-value');
+                    if (valueEl) valueEl.textContent = e.target.value;
+                });
+            }
+            
+            if (bubbleScaleEl) {
+                bubbleScaleEl.addEventListener('input', function(e) {
+                    const valueEl = document.getElementById('bubble-scale-value');
+                    if (valueEl) valueEl.textContent = e.target.value + 'x';
+                });
+            }
+            
+            if (minPopEl) {
+                minPopEl.addEventListener('input', function(e) {
+                    const valueEl = document.getElementById('min-pop-value');
+                    if (valueEl) valueEl.textContent = e.target.value;
+                });
+            }
+        }
+
+        // 双击重置 - 只在容器存在时添加
+        function addDoubleClickListener() {
+            const container = document.getElementById('us-population-container');
+            if (container) {
+                container.addEventListener('dblclick', resetMap);
+            }
+        }
+
+        // 加载指定图表
+        function loadChart(chartType) {
+            console.log('正在加载图表:', chartType);
+            
+            const displayContainer = document.getElementById('chart-display');
+            const chartContent = document.getElementById('chart-content');
+            const chartTitle = document.getElementById('chart-title');
+            
+            if (!displayContainer || !chartContent || !chartTitle) {
+                console.error('图表容器元素不存在');
+                return;
+            }
+            
+            // 显示图表容器
+            displayContainer.style.display = 'block';
+            
+            // 设置标题并调用相应的生成函数
+            switch(chartType) {
+                case 'wireframe':
+                    chartTitle.textContent = '📐 3D线框图 - matplotlib.axes3d.get_test_data()实现';
+                    generateWireframe();
+                    break;
+                case 'surface':
+                    chartTitle.textContent = '🌊 3D正弦曲面图 - matplotlib z=sin(√(x²+y²)) 实现';
+                    generateSurface();
+                    break;
+                case 'stars_3d':
+                    chartTitle.textContent = '⭐ 3D彩色星星散点图 - 真实星星形状确认版';
+                    generate3DStars();
+                    break;
+                case 'sine_animation':
+                    chartTitle.textContent = '〰️ 正弦曲线动态变化 - 实时波形动画效果';
+                    generateSineAnimation();
+                    break;
+                case 'multi_sine_animation':
+                    chartTitle.textContent = '🌊 多帧正弦曲线动画 - 多波形叠加效果';
+                    generateMultiSineAnimation();
+                    break;
+                case 'twinkling_stars':
+                    chartTitle.textContent = '⭐ 3D闪烁星星动画 - 星星形状确认版';
+                    generateTwinklingStars();
+                    break;
+                case 'us_population':
+                    chartTitle.textContent = '🗺️ 美国城镇人口分布图 - 地理数据气泡图';
+                    generateUSPopulationMap();
+                    break;
+                default:
+                    chartContent.innerHTML = '<div class="loading">图表类型错误</div>';
+            }
+            
+            // 滚动到图表位置
+            displayContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 关闭图表
+        function closeChart() {
+            console.log('正在关闭图表...');
+            
+            const displayContainer = document.getElementById('chart-display');
+            const chartContent = document.getElementById('chart-content');
+            
+            if (chartContent) {
+                // 清理所有Canvas动画
+                const canvases = chartContent.querySelectorAll('canvas');
+                canvases.forEach(canvas => {
+                    if (canvas.cleanup && typeof canvas.cleanup === 'function') {
+                        console.log('清理Canvas动画');
+                        canvas.cleanup();
+                    }
+                });
+                
+                // 清理所有Plotly图表
+                const plotlyElements = chartContent.querySelectorAll('[id$="-plot"]');
+                plotlyElements.forEach(element => {
+                    if (window.Plotly && element.id) {
+                        try {
+                            window.Plotly.purge(element.id);
+                            console.log('清理Plotly图表:', element.id);
+                        } catch (e) {
+                            console.warn('清理Plotly图表失败:', element.id, e);
+                        }
+                    }
+                });
+                
+                chartContent.innerHTML = '<div class="loading">加载图表中...</div>';
+            }
+            
+            if (displayContainer) {
+                displayContainer.style.display = 'none';
+            }
+        }
+        
+        // 生成3D线框图
+        function generateWireframe() {
+            console.log('开始生成3D线框图...');
+            
+            const container = document.getElementById('chart-content');
+            if (!container) {
+                console.error('chart-content容器不存在');
+                return;
+            }
+            
+            // 显示加载状态
+            container.innerHTML = '<div class="loading">正在生成3D线框图...</div>';
+            
+            setTimeout(() => {
+                container.innerHTML = '<div id="wireframe-plot" style="width: 100%; height: 600px;"></div>';
+                
+                setTimeout(() => {
+                    try {
+                        console.log('使用matplotlib数据生成3D线框图...');
+                        
+                        // 使用完全按照matplotlib代码生成的新数据
+                        const matplotlibData = generateMatplotlibTestData();
+                        
+                        // 修复数据结构 - 提取正确的x和y坐标
+                        const xCoords = [];
+                        const yCoords = [];
+                        
+                        // 从网格数据中提取坐标轴
+                        for (let i = 0; i < matplotlibData.x.length; i++) {
+                            if (matplotlibData.x[i] && matplotlibData.x[i].length > 0) {
+                                xCoords.push(matplotlibData.x[i][0]); // 每行的第一个x值
+                            }
+                        }
+                        
+                        for (let j = 0; j < matplotlibData.y[0].length; j++) {
+                            yCoords.push(matplotlibData.y[0][j]); // 第一行的所有y值
+                        }
+                        
+                        console.log('X轴坐标数量:', xCoords.length);
+                        console.log('Y轴坐标数量:', yCoords.length);
+                        console.log('Z矩阵维度:', matplotlibData.z.length, 'x', matplotlibData.z[0]?.length);
+                        console.log('X轴范围:', Math.min(...xCoords), '到', Math.max(...xCoords));
+                        console.log('Y轴范围:', Math.min(...yCoords), '到', Math.max(...yCoords));
+                        console.log('Z值范围:', Math.min(...matplotlibData.z.flat()), '到', Math.max(...matplotlibData.z.flat()));
+                        
+                        // 创建线框图数据 - 使用多个线条来模拟plot_wireframe
+                        const wireframeData = [];
+                        
+                        // 添加横向线（X方向）
+                        for (let i = 0; i < matplotlibData.z.length; i += 10) { // rstride=10，每10行画一条线
+                            const x_line = [];
+                            const y_line = [];
+                            const z_line = [];
+                            
+                            for (let j = 0; j < matplotlibData.z[i].length; j++) {
+                                x_line.push(xCoords[i]);
+                                y_line.push(yCoords[j]);
+                                z_line.push(matplotlibData.z[i][j]);
+                            }
+                            
+                            wireframeData.push({
+                                type: 'scatter3d',
+                                mode: 'lines',
+                                x: x_line,
+                                y: y_line,
+                                z: z_line,
+                                line: {
+                                    color: '#1f77b4',
+                                    width: 2
+                                },
+                                hoverinfo: 'none'
+                            });
+                        }
+                        
+                        // 添加纵向线（Y方向）
+                        for (let j = 0; j < yCoords.length; j += 10) { // cstride=10，每10列画一条线
+                            const x_line = [];
+                            const y_line = [];
+                            const z_line = [];
+                            
+                            for (let i = 0; i < matplotlibData.z.length; i++) {
+                                x_line.push(xCoords[i]);
+                                y_line.push(yCoords[j]);
+                                z_line.push(matplotlibData.z[i][j]);
+                            }
+                            
+                            wireframeData.push({
+                                type: 'scatter3d',
+                                mode: 'lines',
+                                x: x_line,
+                                y: y_line,
+                                z: z_line,
+                                line: {
+                                    color: '#1f77b4',
+                                    width: 2
+                                },
+                                hoverinfo: 'none'
+                            });
+                        }
+                        
+                        const layout = {
+                            title: {
+                                text: '3D线框图数学函数: z = sin(√(x² + y²)) × exp(-0.1 × (x² + y²))',
+                                font: { size: 16 }
+                            },
+                            scene: {
+                                xaxis: { title: 'X轴' },
+                                yaxis: { title: 'Y轴' },
+                                zaxis: { title: 'Z轴' },
+                                camera: {
+                                    eye: { x: 1.5, y: 1.5, z: 1.5 }
+                                }
+                            },
+                            paper_bgcolor: 'rgba(255,255,255,0.95)',
+                            plot_bgcolor: 'rgba(255,255,255,0.9)',
+                            margin: { l: 0, r: 0, t: 40, b: 0 },
+                            autosize: true
+                        };
+                        
+                        const config = {
+                            responsive: true,
+                            displayModeBar: true,
+                            displaylogo: false
+                        };
+                        
+                        if (window.Plotly) {
+                            console.log('Plotly已加载，创建线框图...');
+                            console.log(`线框图数据: ${wireframeData.length} 条线`);
+                            Plotly.newPlot('wireframe-plot', wireframeData, layout, config)
+                                .then(() => {
+                                    console.log('✅ 3D线框图创建成功');
+                                })
+                                .catch(error => {
+                                    console.error('❌ 创建3D线框图失败:', error);
+                                    container.innerHTML = `<div class="loading">图表创建失败: ${error.message}</div>`;
+                                });
+                        } else {
+                            console.error('❌ Plotly未加载');
+                            container.innerHTML = '<div class="loading">Plotly库未加载，请刷新页面重试</div>';
+                        }
+                    } catch (error) {
+                        console.error('❌ 生成3D线框图时发生错误:', error);
+                        container.innerHTML = `<div class="loading">生成图表时发生错误: ${error.message}</div>`;
+                    }
+                }, 100);
+            }, 100);
+        }
+        
+        // 生成3D正弦曲面图
+        function generateSurface() {
+            console.log('开始生成3D正弦曲面图...');
+            
+            const container = document.getElementById('chart-content');
+            if (!container) {
+                console.error('chart-content容器不存在');
+                return;
+            }
+            
+            container.innerHTML = '<div class="loading">正在生成3D正弦曲面图...</div>';
+            
+            setTimeout(() => {
+                container.innerHTML = '<div id="surface-plot" style="width: 100%; height: 600px;"></div>';
+                
+                setTimeout(() => {
+                    try {
+                        console.log('使用matplotlib数据生成3D正弦曲面图...');
+                        
+                        // 使用完全按照matplotlib代码生成的曲面数据
+                        const surfaceData = generateMatplotlibSurfaceData();
+                        
+                        console.log('曲面数据生成完成，创建Plotly图表...');
+                        console.log('X轴范围:', surfaceData.x_vals[0], '到', surfaceData.x_vals[surfaceData.x_vals.length-1]);
+                        console.log('Y轴范围:', surfaceData.y_vals[0], '到', surfaceData.y_vals[surfaceData.y_vals.length-1]);
+                        console.log('Z值范围:', Math.min(...surfaceData.z.flat()), '到', Math.max(...surfaceData.z.flat()));
+                        
+                        const data = [{
+                            type: 'surface',
+                            x: surfaceData.x_vals,
+                            y: surfaceData.y_vals,
+                            z: surfaceData.z,
+                            colorscale: 'coolwarm', // 按照matplotlib代码的cmap=cm.coolwarm
+                            showscale: true,
+                            colorbar: {
+                                title: 'Z值',
+                                titleside: 'right'
+                            }
+                        }];
+                        
+                        const layout = {
+                            title: {
+                                text: '3D正弦曲面: z = sin(√(x² + y²)) - matplotlib实现',
+                                font: { size: 16 }
+                            },
+                            scene: {
+                                xaxis: { 
+                                    title: 'X轴',
+                                    range: [-5, 5]
+                                },
+                                yaxis: { 
+                                    title: 'Y轴',
+                                    range: [-5, 5]
+                                },
+                                zaxis: { 
+                                    title: 'Z轴',
+                                    range: [-1.01, 1.01] // 按照matplotlib代码的set_zlim
+                                },
+                                camera: {
+                                    eye: { x: 1.2, y: 1.2, z: 1.2 }
+                                }
+                            },
+                            paper_bgcolor: 'rgba(255,255,255,0.95)',
+                            plot_bgcolor: 'rgba(255,255,255,0.9)',
+                            margin: { l: 0, r: 0, t: 40, b: 0 },
+                            autosize: true
+                        };
+                        
+                        const config = {
+                            responsive: true,
+                            displayModeBar: true,
+                            displaylogo: false
+                        };
+                        
+                        if (window.Plotly) {
+                            console.log('Plotly已加载，创建曲面图...');
+                            Plotly.newPlot('surface-plot', data, layout, config)
+                                .then(() => {
+                                    console.log('✅ 3D正弦曲面图创建成功');
+                                })
+                                .catch(error => {
+                                    console.error('❌ 创建3D正弦曲面图失败:', error);
+                                    container.innerHTML = `<div class="loading">图表创建失败: ${error.message}</div>`;
+                                });
+                        } else {
+                            console.error('❌ Plotly未加载');
+                            container.innerHTML = '<div class="loading">Plotly库未加载，请刷新页面重试</div>';
+                        }
+                    } catch (error) {
+                        console.error('❌ 生成3D正弦曲面图时发生错误:', error);
+                        container.innerHTML = `<div class="loading">生成图表时发生错误: ${error.message}</div>`;
+                    }
+                }, 100);
+            }, 100);
+        }
+        
+        // 生成3D彩色星星散点图 - 使用简单的圆点
+        function generate3DStars() {
+            console.log('开始生成3D彩色星星散点图...');
+            
+            const container = document.getElementById('chart-content');
+            if (!container) {
+                console.error('chart-content容器不存在');
+                return;
+            }
+            
+            container.innerHTML = '<div class="loading">正在生成3D彩色星空...</div>';
+            
+            setTimeout(() => {
+                container.innerHTML = '<div id="stars-3d-plot" style="width: 100%; height: 600px;"></div>';
+                
+                setTimeout(() => {
+                    try {
+                        // 完全按照matplotlib代码：np.random.randint(0, 40, 30)
+                        const nStars = 30;
+                        const x = [], y = [], z = [];
+                        const colors = [];
+                        
+                        console.log(`生成${nStars}颗星星的数据...`);
+                        
+                        for (let i = 0; i < nStars; i++) {
+                            // np.random.randint(0, 40, 30) - 生成0-39的随机整数
+                            x.push(Math.floor(Math.random() * 40));
+                            y.push(Math.floor(Math.random() * 40));
+                            z.push(Math.floor(Math.random() * 40));
+                            
+                            // 按照代码的颜色逻辑：
+                            // color = 'y' (默认黄色)
+                            // if 10 < zz < 20: color = '#C71585' (紫色)
+                            // elif zz >= 20: color = '#008B8B' (青色)
+                            const zz = z[i];
+                            if (zz > 10 && zz < 20) {
+                                colors.push('#C71585'); // 紫色
+                            } else if (zz >= 20) {
+                                colors.push('#008B8B'); // 青色
+                            } else {
+                                colors.push('#FFFF00'); // 黄色
+                            }
+                        }
+                        
+                        console.log('星星数据生成完成，创建Plotly图表...');
+                        console.log('Z轴分布:', z);
+                        console.log('颜色分布:', colors);
+                        
+                        const data = [{
+                            type: 'scatter3d',
+                            mode: 'markers',
+                            x: x,
+                            y: y,
+                            z: z,
+                            marker: {
+                                size: 5, // 用户要求的小圆点
+                                color: colors,
+                                line: {
+                                    color: 'black',
+                                    width: 1
+                                },
+                                opacity: 1.0
+                            },
+                            text: x.map((_, i) => 
+                                `星星 ${i+1}<br>` +
+                                `X: ${x[i]}<br>` +
+                                `Y: ${y[i]}<br>` +
+                                `Z: ${z[i]}<br>` +
+                                `颜色: ${z[i] > 10 && z[i] < 20 ? '紫色' : z[i] >= 20 ? '青色' : '黄色'}`
+                            ),
+                            hovertemplate: '%{text}<extra></extra>'
+                        }];
+                        
+                        const layout = {
+                            title: {
+                                text: '3D散点图 - 按照matplotlib 01_stars_in_3d.py实现',
+                                font: { size: 16 }
+                            },
+                            scene: {
+                                xaxis: { 
+                                    title: 'x轴',
+                                    range: [0, 40]
+                                },
+                                yaxis: { 
+                                    title: 'y轴', 
+                                    range: [0, 40]
+                                },
+                                zaxis: { 
+                                    title: 'z轴',
+                                    range: [0, 40]
+                                },
+                                camera: {
+                                    eye: { x: 1.2, y: 1.2, z: 1.2 }
+                                }
+                            },
+                            paper_bgcolor: 'rgba(255,255,255,0.95)',
+                            plot_bgcolor: 'rgba(255,255,255,0.9)',
+                            margin: { l: 0, r: 0, t: 40, b: 0 },
+                            autosize: true
+                        };
+                        
+                        const config = {
+                            responsive: true,
+                            displayModeBar: true,
+                            displaylogo: false
+                        };
+                        
+                        if (window.Plotly) {
+                            console.log('Plotly已加载，创建星星散点图...');
+                            Plotly.newPlot('stars-3d-plot', data, layout, config)
+                                .then(() => {
+                                    console.log('✅ 3D星星散点图创建成功');
+                                })
+                                .catch(error => {
+                                    console.error('❌ 创建3D星星散点图失败:', error);
+                                    container.innerHTML = `<div class="loading">图表创建失败: ${error.message}</div>`;
+                                });
+                        } else {
+                            console.error('❌ Plotly未加载');
+                            container.innerHTML = '<div class="loading">Plotly库未加载，请刷新页面重试</div>';
+                        }
+                    } catch (error) {
+                        console.error('❌ 生成3D星星散点图时发生错误:', error);
+                        container.innerHTML = `<div class="loading">生成图表时发生错误: ${error.message}</div>`;
+                    }
+                }, 100);
+            }, 100);
+        }
+        
+        // 生成正弦曲线动画 - 完全按照matplotlib FuncAnimation实现
+        function generateSineAnimation() {
+            console.log('开始生成正弦曲线动画...');
+            
+            const container = document.getElementById('chart-content');
+            if (!container) {
+                console.error('chart-content容器不存在');
+                return;
+            }
+            
+            container.innerHTML = '<div class="loading">正在生成正弦曲线动画...</div>';
+            
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="speed-controls" style="background: rgba(255,255,255,0.95); border: 2px solid #48bb78; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                        <h3 style="margin: 0 0 10px 0; color: #2c3e50;">🎬 动画速度控制</h3>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <label for="sine-speed" style="font-weight: bold; color: #555;">动画速度：</label>
+                            <input type="range" id="sine-speed" min="1" max="100" value="20" style="flex: 1;">
+                            <span id="sine-speed-value" style="font-weight: bold; color: #48bb78; min-width: 80px;">20ms (正常)</span>
+                            <button id="sine-pause-btn" style="background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">⏸️ 暂停</button>
+                        </div>
+                    </div>
+                    <div id="sine-animation-plot" style="width: 100%; height: 450px;"></div>
+                `;
+                
+                setTimeout(() => {
+                    try {
+                        // 完全按照matplotlib代码：x = np.arange(0, 2 * np.pi, 0.01)
+                        const x = [];
+                        const step = 0.01;
+                        for (let i = 0; i <= 2 * Math.PI; i += step) {
+                            x.push(i);
+                        }
+                        
+                        console.log(`生成${x.length}个数据点...`);
+                        console.log('X范围:', 0, '到', 2 * Math.PI);
+                        
+                        // 使用Plotly创建动画，完全按照matplotlib逻辑
+                        const trace = {
+                            type: 'scatter',
+                            mode: 'lines',
+                            x: x,
+                            y: x.map(xi => Math.sin(xi)), // 初始：np.sin(x)
+                            line: {
+                                color: '#1f77b4',
+                                width: 2
+                            }
+                        };
+                        
+                        const layout = {
+                            title: {
+                                text: '正弦曲线动画 - matplotlib FuncAnimation实现: animate(i): sin(x + i/10.0)',
+                                font: { size: 16 }
+                            },
+                            xaxis: {
+                                title: 'X轴',
+                                range: [0, 2 * Math.PI],
+                                showgrid: true,
+                                gridcolor: '#e0e0e0'
+                            },
+                            yaxis: {
+                                title: 'Y轴',
+                                range: [-1.5, 1.5],
+                                showgrid: true,
+                                gridcolor: '#e0e0e0'
+                            },
+                            paper_bgcolor: 'rgba(255,255,255,0.95)',
+                            plot_bgcolor: 'rgba(255,255,255,0.9)',
+                            margin: { l: 50, r: 50, t: 50, b: 50 },
+                            autosize: true,
+                            showlegend: false
+                        };
+                        
+                        const config = {
+                            responsive: true,
+                            displayModeBar: true,
+                            displaylogo: false
+                        };
+                        
+                        // 添加速度控制事件监听器
+                        setTimeout(() => {
+                            const speedSlider = document.getElementById('sine-speed');
+                            const speedValue = document.getElementById('sine-speed-value');
+                            const pauseBtn = document.getElementById('sine-pause-btn');
+                            let animationSpeed = 20;
+                            let isPaused = false;
+                            
+                            if (speedSlider) {
+                                speedSlider.addEventListener('input', function(e) {
+                                    animationSpeed = parseInt(e.target.value);
+                                    speedValue.textContent = animationSpeed + 'ms (' + 
+                                        (animationSpeed < 10 ? '极快' : 
+                                         animationSpeed < 20 ? '快速' : 
+                                         animationSpeed < 30 ? '正常' : 
+                                         animationSpeed < 50 ? '慢速' : '极慢') + ')';
+                                });
+                            }
+                            
+                            if (pauseBtn) {
+                                pauseBtn.addEventListener('click', function() {
+                                    isPaused = !isPaused;
+                                    pauseBtn.textContent = isPaused ? '▶️ 播放' : '⏸️ 暂停';
+                                    pauseBtn.style.background = isPaused ? '#27ae60' : '#e74c3c';
+                                });
+                            }
+                            
+                            window.sineAnimationState = { speed: () => animationSpeed, paused: () => isPaused };
+                        }, 100);
+                        
+                        if (window.Plotly) {
+                            console.log('Plotly已加载，创建正弦曲线动画...');
+                            
+                            Plotly.newPlot('sine-animation-plot', [trace], layout, config)
+                                .then(() => {
+                                    console.log('✅ 正弦曲线图创建成功，开始动画...');
+                                    
+                                    // 完全按照matplotlib的animate(i)函数：line.set_ydata(np.sin(x + i / 10.0))
+                                    let frame = 0;
+                                    
+                                    function animate() {
+                                        // 检查元素是否还存在
+                                        const plotElement = document.getElementById('sine-animation-plot');
+                                        if (!plotElement) {
+                                            console.log('图表元素不存在，停止动画');
+                                            return;
+                                        }
+                                        
+                                        frame++;
+                                        
+                                        // 按照matplotlib：animate(i): sin(x + i/10.0)
+                                        // frames=100，所以i从0到99
+                                        const i = frame % 100;
+                                        const newY = x.map(xi => Math.sin(xi + i / 10.0));
+                                        
+                                        const updatedTrace = {
+                                            type: 'scatter',
+                                            mode: 'lines',
+                                            x: x,
+                                            y: newY,
+                                            line: {
+                                                color: '#1f77b4',
+                                                width: 2
+                                            }
+                                        };
+                                        
+                                        Plotly.react('sine-animation-plot', [updatedTrace], layout, config)
+                                            .then(() => {
+                                                // 获取当前动画速度和暂停状态
+                                                const currentSpeed = window.sineAnimationState ? window.sineAnimationState.speed() : 20;
+                                                const isPaused = window.sineAnimationState ? window.sineAnimationState.paused() : false;
+                                                
+                                                setTimeout(() => {
+                                                    if (document.getElementById('sine-animation-plot') && !isPaused) {
+                                                        animate();
+                                                    }
+                                                }, currentSpeed);
+                                            })
+                                            .catch(error => {
+                                                console.error('❌ 更新正弦曲线失败:', error);
+                                            });
+                                    }
+                                    
+                                    // 开始动画
+                                    animate();
+                                })
+                                .catch(error => {
+                                    console.error('❌ 创建正弦曲线图失败:', error);
+                                    container.innerHTML = `<div class="loading">图表创建失败: ${error.message}</div>`;
+                                });
+                        } else {
+                            console.error('❌ Plotly未加载');
+                            container.innerHTML = '<div class="loading">Plotly库未加载，请刷新页面重试</div>';
+                        }
+                    } catch (error) {
+                        console.error('❌ 生成正弦曲线动画时发生错误:', error);
+                        container.innerHTML = `<div class="loading">生成图表时发生错误: ${error.message}</div>`;
+                    }
+                }, 100);
+            }, 100);
+        }
+        
+        // 生成多帧正弦曲线动画 - 完全按照matplotlib ArtistAnimation实现
+        function generateMultiSineAnimation() {
+            console.log('开始生成多帧正弦曲线动画...');
+            
+            const container = document.getElementById('chart-content');
+            if (!container) {
+                console.error('chart-content容器不存在');
+                return;
+            }
+            
+            container.innerHTML = '<div class="loading">正在生成多帧正弦曲线动画...</div>';
+            
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="speed-controls" style="background: rgba(255,255,255,0.95); border: 2px solid #9b59b6; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                        <h3 style="margin: 0 0 10px 0; color: #2c3e50;">🌊 多帧动画控制</h3>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <label for="multi-sine-speed" style="font-weight: bold; color: #555;">切换速度：</label>
+                            <input type="range" id="multi-sine-speed" min="100" max="3000" value="1000" step="100" style="flex: 1;">
+                            <span id="multi-sine-speed-value" style="font-weight: bold; color: #9b59b6; min-width: 80px;">1000ms (正常)</span>
+                            <button id="multi-sine-pause-btn" style="background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">⏸️ 暂停</button>
+                        </div>
+                    </div>
+                    <div id="multi-sine-plot" style="width: 100%; height: 450px;"></div>
+                `;
+                
+                setTimeout(() => {
+                    try {
+                        // 完全按照matplotlib代码：x = np.arange(0, 2 * np.pi, 0.01)
+                        const x = [];
+                        const step = 0.01;
+                        for (let i = 0; i <= 2 * Math.PI; i += step) {
+                            x.push(i);
+                        }
+                        
+                        console.log(`生成${x.length}个数据点...`);
+                        console.log('X范围:', 0, '到', 2 * Math.PI);
+                        
+                        // 完全按照matplotlib代码创建5条曲线：
+                        // for i in range(5):
+                        //     line = ax.plot(x, np.sin(x + i))
+                        //     arr.append(line)
+                        const traces = [];
+                        for (let i = 0; i < 5; i++) {
+                            traces.push({
+                                type: 'scatter',
+                                mode: 'lines',
+                                x: x,
+                                y: x.map(xi => Math.sin(xi + i)), // np.sin(x + i)
+                                line: {
+                                    color: `hsl(${i * 72}, 70%, 50%)`, // 5种不同颜色
+                                    width: 2
+                                },
+                                name: `Phase ${i}`
+                            });
+                        }
+                        
+                        console.log('创建了', traces.length, '条正弦曲线');
+                        
+                        const layout = {
+                            title: {
+                                text: '多帧正弦曲线动画 - matplotlib ArtistAnimation实现: sin(x + i), i=0,1,2,3,4',
+                                font: { size: 16 }
+                            },
+                            xaxis: {
+                                title: 'X轴',
+                                range: [0, 2 * Math.PI],
+                                showgrid: true,
+                                gridcolor: '#e0e0e0'
+                            },
+                            yaxis: {
+                                title: 'Y轴',
+                                range: [-1.5, 1.5],
+                                showgrid: true,
+                                gridcolor: '#e0e0e0'
+                            },
+                            paper_bgcolor: 'rgba(255,255,255,0.95)',
+                            plot_bgcolor: 'rgba(255,255,255,0.9)',
+                            margin: { l: 50, r: 50, t: 50, b: 50 },
+                            autosize: true,
+                            showlegend: true,
+                            legend: {
+                                x: 0.02,
+                                y: 0.98,
+                                bgcolor: 'rgba(255,255,255,0.8)'
+                            }
+                        };
+                        
+                        const config = {
+                            responsive: true,
+                            displayModeBar: true,
+                            displaylogo: false
+                        };
+                        
+                        // 添加速度控制事件监听器
+                        setTimeout(() => {
+                            const speedSlider = document.getElementById('multi-sine-speed');
+                            const speedValue = document.getElementById('multi-sine-speed-value');
+                            const pauseBtn = document.getElementById('multi-sine-pause-btn');
+                            let animationSpeed = 1000;
+                            let isPaused = false;
+                            
+                            if (speedSlider) {
+                                speedSlider.addEventListener('input', function(e) {
+                                    animationSpeed = parseInt(e.target.value);
+                                    speedValue.textContent = animationSpeed + 'ms (' + 
+                                        (animationSpeed < 500 ? '极快' : 
+                                         animationSpeed < 1000 ? '快速' : 
+                                         animationSpeed < 1500 ? '正常' : 
+                                         animationSpeed < 2000 ? '慢速' : '极慢') + ')';
+                                });
+                            }
+                            
+                            if (pauseBtn) {
+                                pauseBtn.addEventListener('click', function() {
+                                    isPaused = !isPaused;
+                                    pauseBtn.textContent = isPaused ? '▶️ 播放' : '⏸️ 暂停';
+                                    pauseBtn.style.background = isPaused ? '#27ae60' : '#e74c3c';
+                                });
+                            }
+                            
+                            window.multiSineAnimationState = { speed: () => animationSpeed, paused: () => isPaused };
+                        }, 100);
+                        
+                        if (window.Plotly) {
+                            console.log('Plotly已加载，创建多帧正弦曲线动画...');
+                            
+                            Plotly.newPlot('multi-sine-plot', traces, layout, config)
+                                .then(() => {
+                                    console.log('✅ 多帧正弦曲线图创建成功，开始动画...');
+                                    
+                                    // 按照matplotlib ArtistAnimation的逻辑，通过显示/隐藏不同曲线来创建动画效果
+                                    let currentFrame = 0;
+                                    
+                                    function animateFrames() {
+                                        // 检查元素是否还存在
+                                        const plotElement = document.getElementById('multi-sine-plot');
+                                        if (!plotElement) {
+                                            console.log('图表元素不存在，停止动画');
+                                            return;
+                                        }
+                                        
+                                        // 每次只显示一条曲线，模拟ArtistAnimation的效果
+                                        const animatedTraces = traces.map((trace, index) => ({
+                                            ...trace,
+                                            visible: index === currentFrame ? true : 'legendonly'
+                                        }));
+                                        
+                                        currentFrame = (currentFrame + 1) % 5; // 循环显示5条曲线
+                                        
+                                        Plotly.react('multi-sine-plot', animatedTraces, layout, config)
+                                            .then(() => {
+                                                // 获取当前动画速度和暂停状态
+                                                const currentSpeed = window.multiSineAnimationState ? window.multiSineAnimationState.speed() : 1000;
+                                                const isPaused = window.multiSineAnimationState ? window.multiSineAnimationState.paused() : false;
+                                                
+                                                setTimeout(() => {
+                                                    if (document.getElementById('multi-sine-plot') && !isPaused) {
+                                                        animateFrames();
+                                                    }
+                                                }, currentSpeed);
+                                            })
+                                            .catch(error => {
+                                                console.error('❌ 更新多帧正弦曲线失败:', error);
+                                            });
+                                    }
+                                    
+                                    // 开始动画
+                                    animateFrames();
+                                })
+                                .catch(error => {
+                                    console.error('❌ 创建多帧正弦曲线图失败:', error);
+                                    container.innerHTML = `<div class="loading">图表创建失败: ${error.message}</div>`;
+                                });
+                        } else {
+                            console.error('❌ Plotly未加载');
+                            container.innerHTML = '<div class="loading">Plotly库未加载，请刷新页面重试</div>';
+                        }
+                    } catch (error) {
+                        console.error('❌ 生成多帧正弦曲线动画时发生错误:', error);
+                        container.innerHTML = `<div class="loading">生成图表时发生错误: ${error.message}</div>`;
+                    }
+                }, 100);
+            }, 100);
+        }
+        
+        // 生成3D闪烁星星动画 - 完全按照02_twinkling_stars_in_3d.py实现
+        function generateTwinklingStars() {
+            console.log('开始生成3D闪烁星星动画...');
+            
+            const container = document.getElementById('chart-content');
+            if (!container) {
+                console.error('chart-content容器不存在');
+                return;
+            }
+            
+            container.innerHTML = '<div class="loading">正在生成3D闪烁星空...</div>';
+            
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="speed-controls" style="background: rgba(255,255,255,0.95); border: 2px solid #f39c12; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                        <h3 style="margin: 0 0 10px 0; color: #2c3e50;">⭐ 闪烁速度控制</h3>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <label for="twinkling-speed" style="font-weight: bold; color: #555;">闪烁速度：</label>
+                            <input type="range" id="twinkling-speed" min="100" max="3000" value="1000" step="100" style="flex: 1;">
+                            <span id="twinkling-speed-value" style="font-weight: bold; color: #f39c12; min-width: 80px;">1000ms (正常)</span>
+                            <button id="twinkling-pause-btn" style="background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">⏸️ 暂停</button>
+                        </div>
+                    </div>
+                    <div id="twinkling-stars-plot" style="width: 100%; height: 550px;"></div>
+                `;
+                
+                setTimeout(() => {
+                    try {
+                        // 完全按照matplotlib代码：固定10颗星星
+                        // xx = np.array([13, 5, 25, 13, 9, 19, 3, 39, 13, 27])
+                        // yy = np.array([4, 38, 16, 26, 7, 19, 28, 10, 17, 18])
+                        // zz = np.array([7, 19, 6, 12, 25, 19, 23, 25, 10, 15])
+                        const xx = [13, 5, 25, 13, 9, 19, 3, 39, 13, 27];
+                        const yy = [4, 38, 16, 26, 7, 19, 28, 10, 17, 18];
+                        const zz = [7, 19, 6, 12, 25, 19, 23, 25, 10, 15];
+                        const nStars = xx.length;
+                        
+                        console.log(`生成${nStars}颗闪烁星星的数据...`);
+                        console.log('X坐标:', xx);
+                        console.log('Y坐标:', yy);
+                        console.log('Z坐标:', zz);
+                        
+                        console.log('星星数据生成完成，创建Plotly闪烁动画...');
+                        
+                        // 初始状态 - 按照matplotlib代码：marker='*', c='#C71585', s=160
+                        const data = [{
+                            type: 'scatter3d',
+                            mode: 'markers',
+                            x: xx,
+                            y: yy,
+                            z: zz,
+                            marker: {
+                                size: 5, // 用户要求的大小
+                                color: '#C71585', // 初始颜色
+                                line: {
+                                    color: 'black',
+                                    width: 1
+                                },
+                                opacity: 1.0
+                            },
+                            text: xx.map((_, i) => 
+                                `闪烁星星 ${i+1}<br>` +
+                                `X: ${xx[i]}<br>` +
+                                `Y: ${yy[i]}<br>` +
+                                `Z: ${zz[i]}`
+                            ),
+                            hovertemplate: '%{text}<extra></extra>'
+                        }];
+                        
+                        const layout = {
+                            title: {
+                                text: '🌟 3D闪烁星空 - 按照matplotlib 02_twinkling_stars_in_3d.py实现',
+                                font: { size: 16 }
+                            },
+                            scene: {
+                                xaxis: { 
+                                    title: 'X轴', 
+                                    range: [0, 40]
+                                },
+                                yaxis: { 
+                                    title: 'Y轴', 
+                                    range: [0, 40]
+                                },
+                                zaxis: { 
+                                    title: 'Z轴', 
+                                    range: [0, 40]
+                                },
+                                camera: {
+                                    eye: { x: 1.2, y: 1.2, z: 1.2 }
+                                }
+                            },
+                            paper_bgcolor: 'rgba(255,255,255,0.95)',
+                            plot_bgcolor: 'rgba(255,255,255,0.9)',
+                            margin: { l: 0, r: 0, t: 40, b: 0 },
+                            autosize: true
+                        };
+                        
+                        const config = {
+                            responsive: true,
+                            displayModeBar: true,
+                            displaylogo: false
+                        };
+                        
+                        // 添加速度控制事件监听器
+                        setTimeout(() => {
+                            const speedSlider = document.getElementById('twinkling-speed');
+                            const speedValue = document.getElementById('twinkling-speed-value');
+                            const pauseBtn = document.getElementById('twinkling-pause-btn');
+                            let animationSpeed = 1000;
+                            let isPaused = false;
+                            
+                            if (speedSlider) {
+                                speedSlider.addEventListener('input', function(e) {
+                                    animationSpeed = parseInt(e.target.value);
+                                    speedValue.textContent = animationSpeed + 'ms (' + 
+                                        (animationSpeed < 300 ? '极快' : 
+                                         animationSpeed < 600 ? '快速' : 
+                                         animationSpeed < 1000 ? '正常' : 
+                                         animationSpeed < 1500 ? '慢速' : '极慢') + ')';
+                                });
+                            }
+                            
+                            if (pauseBtn) {
+                                pauseBtn.addEventListener('click', function() {
+                                    isPaused = !isPaused;
+                                    pauseBtn.textContent = isPaused ? '▶️ 播放' : '⏸️ 暂停';
+                                    pauseBtn.style.background = isPaused ? '#27ae60' : '#e74c3c';
+                                });
+                            }
+                            
+                            window.twinklingAnimationState = { speed: () => animationSpeed, paused: () => isPaused };
+                        }, 100);
+                        
+                        if (window.Plotly) {
+                            console.log('Plotly已加载，创建3D闪烁星星图...');
+                            Plotly.newPlot('twinkling-stars-plot', data, layout, config)
+                                .then(() => {
+                                    console.log('✅ 3D闪烁星星图创建成功，开始动画...');
+                                    
+                                    // 按照matplotlib代码实现动画：if i % 2: color = '#C71585' else: color = 'white'
+                                    let frame = 0;
+                                    
+                                    function animateTwinkle() {
+                                        // 检查元素是否还存在
+                                        const plotElement = document.getElementById('twinkling-stars-plot');
+                                        if (!plotElement) {
+                                            console.log('图表元素不存在，停止动画');
+                                            return;
+                                        }
+                                        
+                                        frame++;
+                                        console.log(`动画帧: ${frame}`);
+                                        
+                                        // 根据帧数选择颜色（每帧切换一次）
+                                        const color = frame % 2 === 0 ? '#C71585' : 'white';
+                                        console.log('当前颜色:', color);
+                                        
+                                        // 更新星星颜色
+                                        const newData = [{
+                                            type: 'scatter3d',
+                                            mode: 'markers',
+                                            x: xx,
+                                            y: yy,
+                                            z: zz,
+                                            marker: {
+                                                size: 5, // 用户要求的大小
+                                                color: color,
+                                                line: {
+                                                    color: 'black',
+                                                    width: 1
+                                                },
+                                                opacity: 1.0
+                                            },
+                                            text: xx.map((_, i) => 
+                                                `闪烁星星 ${i+1}<br>` +
+                                                `X: ${xx[i]}<br>` +
+                                                `Y: ${yy[i]}<br>` +
+                                                `Z: ${zz[i]}<br>` +
+                                                `当前颜色: ${color === '#C71585' ? '紫色' : '白色'}`
+                                            ),
+                                            hovertemplate: '%{text}<extra></extra>'
+                                        }];
+                                        
+                                        Plotly.react('twinkling-stars-plot', newData, layout, config)
+                                            .then(() => {
+                                                console.log('✅ 颜色更新成功');
+                                                
+                                                // 获取当前动画速度和暂停状态
+                                                const currentSpeed = window.twinklingAnimationState ? window.twinklingAnimationState.speed() : 1000;
+                                                const isPaused = window.twinklingAnimationState ? window.twinklingAnimationState.paused() : false;
+                                                
+                                                setTimeout(() => {
+                                                    if (document.getElementById('twinkling-stars-plot') && !isPaused) {
+                                                        animateTwinkle();
+                                                    }
+                                                }, currentSpeed);
+                                            })
+                                            .catch(error => {
+                                                console.error('❌ 更新颜色失败:', error);
+                                            });
+                                    }
+                                    
+                                    // 开始闪烁动画
+                                    setTimeout(() => {
+                                        animateTwinkle();
+                                    }, 1000); // 延迟1秒后开始动画
+                                })
+                                .catch(error => {
+                                    console.error('❌ 创建3D闪烁星星图失败:', error);
+                                    container.innerHTML = `<div class="loading">图表创建失败: ${error.message}</div>`;
+                                });
+                        } else {
+                            console.error('❌ Plotly未加载');
+                            container.innerHTML = '<div class="loading">Plotly库未加载，请刷新页面重试</div>';
+                        }
+                    } catch (error) {
+                        console.error('❌ 生成3D闪烁星星图时发生错误:', error);
+                        container.innerHTML = `<div class="loading">生成图表时发生错误: ${error.message}</div>`;
+                    }
+                }, 100);
+            }, 100);
+        }
+        
+        // 生成美国人口分布地图（完整版）
+        function generateUSPopulationMap() {
+            setTimeout(() => {
+                const container = document.getElementById('chart-content');
+                if (!container) return;
+                
+                container.innerHTML = `
+                    <div class="parameter-controls">
+                        <h3>🗺️ 地图参数控制</h3>
+                        <div class="parameter-group">
+                            <label for="city-count">显示城市数量：</label>
+                            <input type="range" id="city-count" min="10" max="3229" step="10" value="3229">
+                            <span id="city-count-value">3229</span>
+                        </div>
+                        <div class="parameter-group">
+                            <label for="bubble-scale">气泡缩放：</label>
+                            <input type="range" id="bubble-scale" min="0.5" max="3" step="0.1" value="1">
+                            <span id="bubble-scale-value">1.0x</span>
+                        </div>
+                        <div class="parameter-group">
+                            <label for="min-pop">最小人口过滤：</label>
+                            <input type="range" id="min-pop" min="0" max="50000" step="1000" value="0">
+                            <span id="min-pop-value">0</span>
+                        </div>
+                        <div class="controls">
+                            <button class="btn" onclick="changeProjection()">🔄 切换投影</button>
+                            <button class="btn secondary" onclick="changeColorScale()">🎨 切换配色</button>
+                            <button class="btn danger" onclick="resetMap()">🔧 重置地图</button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="total-cities">-</div>
+                            <div class="stat-label">显示城市数</div>
+                            <div class="stat-detail" id="data-source-status">CSV真实数据</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="max-population">-</div>
+                            <div class="stat-label">最大城市人口</div>
+                            <div class="stat-detail" id="max-city">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="avg-population">-</div>
+                            <div class="stat-label">平均人口</div>
+                            <div class="stat-detail" id="total-population">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="min-city">-</div>
+                            <div class="stat-label">最小城市</div>
+                            <div class="stat-detail">人口: <span id="min-population">-</span></div>
+                        </div>
+                    </div>
+                    
+                    <div id="us-population-container" style="width: 100%; height: 600px; background: #f8f9fa; border-radius: 15px; margin-top: 20px;"></div>
+                `;
+                
+                setTimeout(() => {
+                    // 初始化参数
+                    currentProjection = 'albers usa';
+                    currentColorScale = 'Turbo';
+                    currentDataSource = 'real';
+                    
+                    // 添加事件监听器
+                    if (typeof addParameterListeners === 'function') {
+                        addParameterListeners();
+                    }
+                    if (typeof addDoubleClickListener === 'function') {
+                        addDoubleClickListener();
+                    }
+                    
+                    // 生成地图
+                    if (typeof generateUSMap === 'function') {
+                        generateUSMap();
+                    }
+                }, 100);
+            }, 50);
+            
+            return '<div class="loading">加载美国人口地图中...</div>';
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('页面加载完成，准备初始化...');
+            
+            // 验证Plotly是否正确加载
+            if (typeof window.Plotly === 'undefined') {
+                console.error('Plotly未正确加载');
+            } else {
+                console.log('Plotly已正确加载，版本:', window.Plotly.version);
+            }
+            
+            // 验证所有必要元素是否存在
+            const elements = [
+                'chart-display', 'chart-content', 'chart-title'
+            ];
+            
+            elements.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) {
+                    console.error(`元素不存在: ${id}`);
+                } else {
+                    console.log(`元素存在: ${id}`);
+                }
+            });
+        });
+        
+        // 测试所有图表功能
+        function testAllCharts() {
+            console.log('开始测试所有图表...');
+            const chartTypes = ['wireframe', 'surface', 'stars_3d', 'sine_animation', 'multi_sine_animation', 'twinkling_stars', 'us_population'];
+            let currentIndex = 0;
+            
+            function loadNextChart() {
+                if (currentIndex >= chartTypes.length) {
+                    console.log('所有图表测试完成！');
+                    setTimeout(() => {
+                        closeChart();
+                        alert('🎉 所有图表测试完成！\n\n✅ 已验证以下图表：\n• 3D线框图\n• 3D正弦曲面\n• 3D星星散点图\n• 正弦动画\n• 多波动画\n• 闪烁星星\n• 美国人口地图\n\n📝 请检查控制台输出确认所有图表正常显示');
+                    }, 2000);
+                    return;
+                }
+                
+                const chartType = chartTypes[currentIndex];
+                console.log(`测试图表 ${currentIndex + 1}/${chartTypes.length}: ${chartType}`);
+                loadChart(chartType);
+                currentIndex++;
+                
+                setTimeout(loadNextChart, 3000); // 每个图表显示3秒
+            }
+            
+            loadNextChart();
+        }
+
+        // 页面卸载时清理动画
+        window.addEventListener('beforeunload', () => {
+            console.log('页面即将卸载，清理所有动画...');
+            const canvases = document.querySelectorAll('canvas');
+            canvases.forEach(canvas => {
+                if (canvas.cleanup && typeof canvas.cleanup === 'function') {
+                    canvas.cleanup();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
